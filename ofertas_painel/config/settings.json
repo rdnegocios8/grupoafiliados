@@ -1,0 +1,106 @@
+{
+  "app": {
+    "name": "Ofertas Bot",
+    "version": "1.0.0",
+    "author": "Sistema Automático",
+    "debug": true
+  },
+  
+  "server": {
+    "port": 3000,
+    "host": "localhost",
+    "cors": {
+      "origin": ["http://localhost:3000", "http://127.0.0.1:3000"],
+      "credentials": true
+    }
+  },
+  
+  "whatsapp": {
+    "session_path": "./whatsapp_sessions",
+    "qr_timeout": 300,
+    "auto_reconnect": true,
+    "max_reconnect_attempts": 3,
+    "reconnect_delay": 5000
+  },
+  
+  "apis": {
+    "mercado_livre": {
+      "enabled": true,
+      "base_url": "https://api.mercadolibre.com",
+      "rate_limit": 10,
+      "timeout": 10000
+    },
+    "amazon": {
+      "enabled": true,
+      "base_url": "https://webservices.amazon.com.br",
+      "rate_limit": 5,
+      "timeout": 15000
+    },
+    "shopee": {
+      "enabled": true,
+      "base_url": "https://shopee.com.br",
+      "rate_limit": 3,
+      "timeout": 20000
+    }
+  },
+  
+  "scheduler": {
+    "enabled": true,
+    "default_times": ["10:00", "14:00", "18:00", "21:00"],
+    "check_interval": 60000,
+    "max_history": 100
+  },
+  
+  "offers": {
+    "min_discount": 30,
+    "max_price": 1000,
+    "max_offers_per_day": 50,
+    "categories": ["MLB1430", "MLB1403", "MLB5726"],
+    "exclude_keywords": ["usado", "seminovo", "defeito", "avaria"]
+  },
+  
+  "affiliates": {
+    "mercado_livre": {
+      "enabled": true,
+      "param_name": "afiliado",
+      "param_value": "seu_id_aqui"
+    },
+    "amazon": {
+      "enabled": true,
+      "tag": "seutag-20"
+    },
+    "shopee": {
+      "enabled": true,
+      "pid": "seu_pid_aqui"
+    }
+  },
+  
+  "database": {
+    "type": "sqlite",
+    "path": "./data/database.sqlite",
+    "backup_interval": 86400000,
+    "max_backups": 7
+  },
+  
+  "logging": {
+    "level": "info",
+    "file": "./logs/app.log",
+    "max_size": "10MB",
+    "max_files": 5
+  },
+  
+  "security": {
+    "encryption_key": "change_this_in_production",
+    "session_timeout": 86400,
+    "max_login_attempts": 5,
+    "lockout_time": 900
+  },
+  
+  "ui": {
+    "theme": "dark",
+    "language": "pt-BR",
+    "auto_refresh": true,
+    "refresh_interval": 30000,
+    "notifications": true
+  }
+}

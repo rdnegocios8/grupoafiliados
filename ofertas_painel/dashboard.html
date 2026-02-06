@@ -1,0 +1,729 @@
+<!-- dashboard.html - Estrutura principal -->
+<div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <span>Ofertas Bot</span>
+            </div>
+            <button class="sidebar-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <div class="sidebar-menu">
+            <div class="user-info">
+                <div class="avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="user-details">
+                    <h6>Administrador</h6>
+                    <small class="text-muted">Online</small>
+                </div>
+            </div>
+            
+            <ul class="nav flex-column">
+                <li class="nav-item active">
+                    <a class="nav-link" href="#dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>WhatsApp</span>
+                        <span class="badge bg-success" id="whatsappStatus">Offline</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#apis">
+                        <i class="fas fa-key"></i>
+                        <span>APIs & Afiliados</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#ofertas">
+                        <i class="fas fa-fire"></i>
+                        <span>Buscar Ofertas</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#agendamento">
+                        <i class="fas fa-clock"></i>
+                        <span>Agendamento</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#grupos">
+                        <i class="fas fa-users"></i>
+                        <span>Grupos</span>
+                        <span class="badge bg-primary" id="groupCount">0</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#logs">
+                        <i class="fas fa-terminal"></i>
+                        <span>Logs do Sistema</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#config">
+                        <i class="fas fa-cog"></i>
+                        <span>Configurações</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <button class="btn btn-sm btn-outline-danger w-100" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Sair
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Navigation -->
+        <header class="top-nav">
+            <div class="breadcrumb">
+                <h4 id="pageTitle">Dashboard</h4>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+                    </ol>
+                </nav>
+            </div>
+            
+            <div class="top-nav-actions">
+                <button class="btn btn-sm btn-outline-primary me-2" onclick="runNow()">
+                    <i class="fas fa-bolt"></i> Buscar Ofertas
+                </button>
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" 
+                            data-bs-toggle="dropdown">
+                        <i class="fas fa-cog"></i> Ações
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#" onclick="exportData()">
+                            <i class="fas fa-download"></i> Exportar Dados
+                        </a></li>
+                        <li><a class="dropdown-item" href="#" onclick="backupConfig()">
+                            <i class="fas fa-save"></i> Backup
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" onclick="restartBot()">
+                            <i class="fas fa-redo"></i> Reiniciar Bot
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- Pages will be loaded here dynamically -->
+            <div id="contentPages">
+                <!-- Dashboard Page -->
+                <div id="dashboardPage" class="page-content active">
+                    <!-- Statistics Cards -->
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="stat-card primary">
+                                <div class="stat-icon">
+                                    <i class="fas fa-fire"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="totalOffers">0</h3>
+                                    <p>Ofertas Hoje</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card success">
+                                <div class="stat-icon">
+                                    <i class="fab fa-whatsapp"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="messagesSent">0</h3>
+                                    <p>Mensagens Enviadas</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card warning">
+                                <div class="stat-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="activeGroups">0</h3>
+                                    <p>Grupos Ativos</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card danger">
+                                <div class="stat-icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="errorsToday">0</h3>
+                                    <p>Erros Hoje</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Platform Status -->
+                    <div class="row mb-4">
+                        <div class="col-md-8">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-chart-line me-2"></i>Status das Plataformas</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="platform-status">
+                                        <div class="platform-item" id="statusMercadoLivre">
+                                            <div class="platform-icon mercado-livre">
+                                                <i class="fab fa-shopify"></i>
+                                            </div>
+                                            <div class="platform-details">
+                                                <h6>Mercado Livre</h6>
+                                                <div class="progress">
+                                                    <div class="progress-bar" style="width: 75%"></div>
+                                                </div>
+                                            </div>
+                                            <div class="platform-status-indicator">
+                                                <span class="badge bg-success">Conectado</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="platform-item" id="statusAmazon">
+                                            <div class="platform-icon amazon">
+                                                <i class="fab fa-amazon"></i>
+                                            </div>
+                                            <div class="platform-details">
+                                                <h6>Amazon</h6>
+                                                <div class="progress">
+                                                    <div class="progress-bar" style="width: 40%"></div>
+                                                </div>
+                                            </div>
+                                            <div class="platform-status-indicator">
+                                                <span class="badge bg-warning">Parcial</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="platform-item" id="statusShopee">
+                                            <div class="platform-icon shopee">
+                                                <i class="fas fa-shopping-bag"></i>
+                                            </div>
+                                            <div class="platform-details">
+                                                <h6>Shopee</h6>
+                                                <div class="progress">
+                                                    <div class="progress-bar" style="width: 60%"></div>
+                                                </div>
+                                            </div>
+                                            <div class="platform-status-indicator">
+                                                <span class="badge bg-info">Configurado</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="platform-item" id="statusWhatsApp">
+                                            <div class="platform-icon whatsapp">
+                                                <i class="fab fa-whatsapp"></i>
+                                            </div>
+                                            <div class="platform-details">
+                                                <h6>WhatsApp Bot</h6>
+                                                <div class="progress">
+                                                    <div class="progress-bar" style="width: 90%"></div>
+                                                </div>
+                                            </div>
+                                            <div class="platform-status-indicator">
+                                                <span class="badge bg-success">Online</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-clock me-2"></i>Próximas Tarefas</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="scheduled-tasks">
+                                        <div class="task-item">
+                                            <i class="fas fa-check-circle text-success"></i>
+                                            <div class="task-details">
+                                                <small>10:00</small>
+                                                <p>Envio automático</p>
+                                            </div>
+                                        </div>
+                                        <div class="task-item">
+                                            <i class="fas fa-clock text-warning"></i>
+                                            <div class="task-details">
+                                                <small>14:00</small>
+                                                <p>Busca de ofertas</p>
+                                            </div>
+                                        </div>
+                                        <div class="task-item">
+                                            <i class="fas fa-clock text-warning"></i>
+                                            <div class="task-details">
+                                                <small>18:00</small>
+                                                <p>Envio automático</p>
+                                            </div>
+                                        </div>
+                                        <div class="task-item">
+                                            <i class="fas fa-clock text-warning"></i>
+                                            <div class="task-details">
+                                                <small>21:00</small>
+                                                <p>Último envio do dia</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-sm btn-primary w-100 mt-3" onclick="showScheduler()">
+                                        <i class="fas fa-plus"></i> Nova Tarefa
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Offers -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h5><i class="fas fa-gift me-2"></i>Ofertas Recentes</h5>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="loadOffers()">
+                                        <i class="fas fa-sync"></i> Atualizar
+                                    </button>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>Plataforma</th>
+                                                    <th>Produto</th>
+                                                    <th>Preço</th>
+                                                    <th>Desconto</th>
+                                                    <th>Status</th>
+                                                    <th>Ações</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="offersTable">
+                                                <!-- Offers will be loaded here -->
+                                                <tr>
+                                                    <td colspan="6" class="text-center">
+                                                        <div class="spinner-border text-primary" role="status">
+                                                            <span class="visually-hidden">Carregando...</span>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- WhatsApp Page -->
+                <div id="whatsappPage" class="page-content">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fab fa-whatsapp me-2"></i>Conexão WhatsApp</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="connection-status text-center mb-4">
+                                        <div class="status-indicator" id="whatsappConnectionStatus">
+                                            <div class="status-circle offline"></div>
+                                            <span>Desconectado</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="qr-container text-center mb-4" id="qrCodeContainer">
+                                        <!-- QR Code will appear here -->
+                                    </div>
+                                    
+                                    <div class="whatsapp-controls">
+                                        <button class="btn btn-success w-100 mb-2" onclick="generateQRCode()" id="btnGenerateQR">
+                                            <i class="fas fa-qrcode me-2"></i>Gerar QR Code
+                                        </button>
+                                        <button class="btn btn-outline-danger w-100 mb-2" onclick="disconnectWhatsApp()" id="btnDisconnect" disabled>
+                                            <i class="fas fa-power-off me-2"></i>Desconectar
+                                        </button>
+                                        <button class="btn btn-outline-primary w-100" onclick="sendTestMessage()" id="btnTest" disabled>
+                                            <i class="fas fa-paper-plane me-2"></i>Enviar Mensagem Teste
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="whatsapp-info mt-4">
+                                        <h6>Instruções:</h6>
+                                        <ol class="small">
+                                            <li>Clique em "Gerar QR Code"</li>
+                                            <li>Abra WhatsApp no celular</li>
+                                            <li>Toque em ⋮ → Aparelhos conectados</li>
+                                            <li>Aponte a câmera para o QR Code</li>
+                                            <li>Aguarde conexão automática</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-users me-2"></i>Grupos Configurados</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="groups-list" id="groupsList">
+                                        <!-- Groups will be loaded here -->
+                                        <div class="group-item">
+                                            <div class="group-icon">
+                                                <i class="fas fa-users"></i>
+                                            </div>
+                                            <div class="group-details">
+                                                <h6>Grupo de Ofertas</h6>
+                                                <small class="text-muted">https://chat.whatsapp.com/...</small>
+                                            </div>
+                                            <div class="group-actions">
+                                                <button class="btn btn-sm btn-outline-primary">
+                                                    <i class="fas fa-paper-plane"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="add-group mt-3">
+                                        <h6>Adicionar Grupo</h6>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" 
+                                                   placeholder="Cole o link do grupo" id="groupLink">
+                                            <button class="btn btn-primary" onclick="addGroup()">
+                                                <i class="fas fa-plus"></i>
+                                            </button>
+                                        </div>
+                                        <small class="text-muted">Ex: https://chat.whatsapp.com/ABC123</small>
+                                    </div>
+                                    
+                                    <div class="mt-4">
+                                        <h6>Link do Grupo Principal</h6>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" 
+                                                   value="https://chat.whatsapp.com/JRLTrQsCJpP0gWjhGFxavw" readonly id="mainGroupLink">
+                                            <button class="btn btn-outline-secondary" onclick="copyGroupLink()">
+                                                <i class="fas fa-copy"></i>
+                                            </button>
+                                        </div>
+                                        <small class="text-muted">Compartilhe este link para convidar pessoas</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- WhatsApp Logs -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h5><i class="fas fa-terminal me-2"></i>Logs WhatsApp</h5>
+                                    <button class="btn btn-sm btn-outline-secondary" onclick="clearWhatsAppLogs()">
+                                        <i class="fas fa-trash"></i> Limpar
+                                    </button>
+                                </div>
+                                <div class="card-body">
+                                    <div class="log-terminal" id="whatsappLogs">
+                                        <!-- Logs will appear here -->
+                                        <div class="log-entry">
+                                            <span class="log-time">[00:00:00]</span>
+                                            <span class="log-message">Sistema inicializado</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- APIs Page -->
+                <div id="apisPage" class="page-content">
+                    <div class="row">
+                        <!-- Mercado Livre -->
+                        <div class="col-md-6">
+                            <div class="card api-card">
+                                <div class="card-header">
+                                    <div class="d-flex align-items-center">
+                                        <div class="api-icon mercado-livre">
+                                            <i class="fab fa-shopify"></i>
+                                        </div>
+                                        <h5 class="mb-0 ms-2">Mercado Livre API</h5>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <form id="mlApiForm">
+                                        <div class="mb-3">
+                                            <label class="form-label">App ID</label>
+                                            <input type="text" class="form-control" 
+                                                   placeholder="Seu App ID" id="mlAppId">
+                                            <small class="text-muted">Obtido no portal do desenvolvedor</small>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Client Secret</label>
+                                            <input type="password" class="form-control" 
+                                                   placeholder="Client Secret" id="mlClientSecret">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">ID de Afiliado</label>
+                                            <input type="text" class="form-control" 
+                                                   placeholder="Seu ID de afiliado" id="mlAffiliateId">
+                                            <small class="text-muted">Para gerar links comissionados</small>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Categorias para Busca</label>
+                                            <select class="form-select" multiple id="mlCategories">
+                                                <option value="MLB1430" selected>Celulares</option>
+                                                <option value="MLB1403" selected>Eletrônicos</option>
+                                                <option value="MLB5726" selected>Informática</option>
+                                                <option value="MLB1499">Eletrodomésticos</option>
+                                                <option value="MLB1574">Games</option>
+                                            </select>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Desconto Mínimo (%)</label>
+                                                    <input type="number" class="form-control" 
+                                                           value="30" min="10" max="90" id="mlMinDiscount">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Preço Máximo (R$)</label>
+                                                    <input type="number" class="form-control" 
+                                                           value="500" min="50" max="5000" id="mlMaxPrice">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="d-grid">
+                                            <button type="button" class="btn btn-warning" onclick="testMercadoLivre()">
+                                                <i class="fas fa-test me-2"></i>Testar Conexão
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Amazon -->
+                        <div class="col-md-6">
+                            <div class="card api-card">
+                                <div class="card-header">
+                                    <div class="d-flex align-items-center">
+                                        <div class="api-icon amazon">
+                                            <i class="fab fa-amazon"></i>
+                                        </div>
+                                        <h5 class="mb-0 ms-2">Amazon Associates</h5>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <form id="amazonApiForm">
+                                        <div class="mb-3">
+                                            <label class="form-label">Tag de Afiliado</label>
+                                            <input type="text" class="form-control" 
+                                                   placeholder="sua-tag-20" id="amazonTag">
+                                            <small class="text-muted">Exemplo: seunome-20</small>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Access Key ID</label>
+                                            <input type="text" class="form-control" 
+                                                   placeholder="AKIAIOSFODNN7EXAMPLE" id="amazonAccessKey">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Secret Access Key</label>
+                                            <input type="password" class="form-control" 
+                                                   placeholder="wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY" id="amazonSecretKey">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">País</label>
+                                            <select class="form-select" id="amazonCountry">
+                                                <option value="br" selected>Brasil</option>
+                                                <option value="com">Estados Unidos</option>
+                                                <option value="co.uk">Reino Unido</option>
+                                            </select>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Desconto Mínimo (%)</label>
+                                                    <input type="number" class="form-control" 
+                                                           value="40" min="20" max="90" id="amazonMinDiscount">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-check mt-4 pt-2">
+                                                    <input class="form-check-input" type="checkbox" id="amazonEnabled">
+                                                    <label class="form-check-label">Habilitar Amazon</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="d-grid">
+                                            <button type="button" class="btn btn-warning" onclick="testAmazon()">
+                                                <i class="fas fa-test me-2"></i>Testar Configuração
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Shopee -->
+                        <div class="col-md-6 mt-4">
+                            <div class="card api-card">
+                                <div class="card-header">
+                                    <div class="d-flex align-items-center">
+                                        <div class="api-icon shopee">
+                                            <i class="fas fa-shopping-bag"></i>
+                                        </div>
+                                        <h5 class="mb-0 ms-2">Shopee Affiliate</h5>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <form id="shopeeApiForm">
+                                        <div class="mb-3">
+                                            <label class="form-label">PID de Afiliado</label>
+                                            <input type="text" class="form-control" 
+                                                   placeholder="Seu PID" id="shopeePid">
+                                            <small class="text-muted">Obtido no programa de afiliados</small>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Partner ID (opcional)</label>
+                                            <input type="text" class="form-control" 
+                                                   placeholder="Partner ID" id="shopeePartnerId">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Shop ID (opcional)</label>
+                                            <input type="text" class="form-control" 
+                                                   placeholder="Shop ID" id="shopeeShopId">
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Desconto Mínimo (%)</label>
+                                                    <input type="number" class="form-control" 
+                                                           value="50" min="30" max="90" id="shopeeMinDiscount">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-check mt-4 pt-2">
+                                                    <input class="form-check-input" type="checkbox" id="shopeeEnabled">
+                                                    <label class="form-check-label">Habilitar Shopee</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="d-grid">
+                                            <button type="button" class="btn btn-warning" onclick="testShopee()">
+                                                <i class="fas fa-test me-2"></i>Testar Conexão
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- API Status -->
+                        <div class="col-md-6 mt-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-chart-bar me-2"></i>Status das APIs</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="api-status-list">
+                                        <div class="api-status-item" id="apiStatusMercadoLivre">
+                                            <div class="status-icon">
+                                                <i class="fab fa-shopify"></i>
+                                            </div>
+                                            <div class="status-details">
+                                                <h6>Mercado Livre</h6>
+                                                <small class="text-muted">Última verificação: <span id="mlLastCheck">Nunca</span></small>
+                                            </div>
+                                            <div class="status-indicator">
+                                                <span class="badge bg-secondary">Não testado</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="api-status-item" id="apiStatusAmazon">
+                                            <div class="status-icon">
+                                                <i class="fab fa-amazon"></i>
+                                            </div>
+                                            <div class="status-details">
+                                                <h6>Amazon</h6>
+                                                <small class="text-muted">Última verificação: <span id="amazonLastCheck">Nunca</span></small>
+                                            </div>
+                                            <div class="status-indicator">
+                                                <span class="badge bg-secondary">Não testado</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="api-status-item" id="apiStatusShopee">
+                                            <div class="status-icon">
+                                                <i class="fas fa-shopping-bag"></i>
+                                            </div>
+                                            <div class="status-details">
+                                                <h6>Shopee</h6>
+                                                <small class="text-muted">Última verificação: <span id="shopeeLastCheck">Nunca</span></small>
+                                            </div>
+                                            <div class="status-indicator">
+                                                <span class="badge bg-secondary">Não testado</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mt-4">
+                                        <button class="btn btn-primary w-100" onclick="saveAllAPIs()">
+                                            <i class="fas fa-save me-2"></i>Salvar Todas Configurações
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="mt-3">
+                                        <button class="btn btn-outline-primary w-100" onclick="loadAPIConfig()">
+                                            <i class="fas fa-sync me-2"></i>Carregar Configurações
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- More pages will be added here... -->
+            </div>
+        </div>
+    </main>
+    
+    <!-- Toast Notifications -->
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <i class="fas fa-bell me-2"></i>
+                <strong class="me-auto">Sistema</strong>
+                <small>Agora mesmo</small>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body" id="toastMessage">
+                Mensagem de notificação
+            </div>
+        </div>
+    </div>
+</div>

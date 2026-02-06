@@ -1,0 +1,227 @@
+:root {
+    /* Cores principais */
+    --primary-color: #4361ee;
+    --secondary-color: #3a0ca3;
+    --success-color: #4cc9f0;
+    --danger-color: #f72585;
+    --warning-color: #f8961e;
+    --info-color: #43aa8b;
+    
+    /* Tons de cinza */
+    --dark-color: #1a1a2e;
+    --dark-gray: #2d3047;
+    --medium-gray: #6c757d;
+    --light-gray: #e9ecef;
+    --light-color: #f8f9fa;
+    
+    /* Plataformas */
+    --mercado-livre: #ffe600;
+    --amazon: #ff9900;
+    --shopee: #ee4d2d;
+    --whatsapp: #25d366;
+    
+    /* Bordas */
+    --border-radius: 12px;
+    --border-radius-sm: 8px;
+    
+    /* Sombras */
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.15);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.2);
+    
+    /* Transições */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: var(--dark-color);
+    overflow-x: hidden;
+}
+
+/* Loading Screen */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--dark-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.loading-content {
+    text-align: center;
+    color: white;
+}
+
+.loading-content h4 {
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* Login Container */
+.login-container {
+    display: none;
+    padding: 30px 15px;
+    min-height: 100vh;
+}
+
+.login-card {
+    background: white;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 40px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.logo-container {
+    margin-bottom: 30px;
+}
+
+.logo-container h1 {
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* Form Styles */
+.form-label {
+    font-weight: 600;
+    color: var(--dark-gray);
+    margin-bottom: 8px;
+}
+
+.form-control {
+    border: 2px solid var(--light-gray);
+    border-radius: var(--border-radius-sm);
+    padding: 12px 15px;
+    font-size: 16px;
+    transition: var(--transition-fast);
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(67, 97, 238, 0.25);
+}
+
+.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    border: none;
+    padding: 14px;
+    font-weight: 600;
+    border-radius: var(--border-radius-sm);
+    transition: var(--transition-normal);
+}
+
+.btn-primary:hover {
+    background: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+/* Platform Tiles */
+.platform-tiles {
+    max-width: 800px;
+    margin: 30px auto 0;
+}
+
+.platform-tile {
+    background: white;
+    border-radius: var(--border-radius-sm);
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition-normal);
+    box-shadow: var(--shadow-sm);
+    height: 100%;
+}
+
+.platform-tile:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.platform-tile i {
+    font-size: 32px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.platform-tile span {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* Platform Colors */
+.platform-tile.mercado-livre {
+    border-top: 4px solid var(--mercado-livre);
+}
+.platform-tile.mercado-livre i {
+    color: var(--mercado-livre);
+}
+
+.platform-tile.amazon {
+    border-top: 4px solid var(--amazon);
+}
+.platform-tile.amazon i {
+    color: var(--amazon);
+}
+
+.platform-tile.shopee {
+    border-top: 4px solid var(--shopee);
+}
+.platform-tile.shopee i {
+    color: var(--shopee);
+}
+
+.platform-tile.whatsapp {
+    border-top: 4px solid var(--whatsapp);
+}
+.platform-tile.whatsapp i {
+    color: var(--whatsapp);
+}
+
+/* Dashboard Base */
+.dashboard-container {
+    min-height: 100vh;
+    background: var(--light-gray);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .login-card {
+        padding: 30px 20px;
+        margin: 0 15px;
+    }
+    
+    .platform-tile {
+        padding: 15px;
+    }
+    
+    .platform-tile i {
+        font-size: 24px;
+    }
+}
